@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edgar - A P5 Rogue</title>
+  <link rel="stylesheet" href="works-style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">Edgar Liu</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="coming-soon.html">Current Portfolio!</a>
+      <a href="coming-soon.html">About Me</a>
+      <a href="works.html">Works</a>
+      <a href="#contact">Connections!</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="height:36vh;">
+      <div class="overlay"></div>
+      <div style="padding:2rem; align-self:flex-start;">
+        <h1 style="font-size:10rem; margin:0;">A P5 Rogue</h1>
+        <p style="font-size:2rem; margin-top:.5rem; color:#82FF00;">A Complete Random Dungeon Prototype made with p5.js</p>
+      </div>
+    </section>
+
+    <div class="below-wrap">
+      <section class="projects" style="padding-top:2rem;">
+        <h2 style="font-size:2rem; margin-bottom:1rem;">Project — Details</h2>
+
+        <article class="project-single" style="display:block;">
+          <div id="p5-container" class="project-media" data-scale="0.65" style="width:100%; max-width:100%; min-height:320px; display:flex; align-items:center; justify-content:center; color:#82FF00; margin-bottom:1.25rem; box-sizing:border-box; border:0; background:transparent;">
+            <span>Trying to embed the sketch…</span>
+          </div>
+
+          <div class="project-body" style="color:#cdebb8; font-family:'Montserrat',sans-serif;">
+            <h3 style="margin-top:10; color:#82FF00;">A P5 Rogue</h3>
+            <p>“A P5 Infinite Rogue” is a procedurally generated endless adventure game built entirely from scratch. It features completely randomly generated levels, buffs, and enemies. The randomly generated levels prevent players from getting bored, encouraging them to try different buffs to alter their gameplay experience. Interestingly, because the game has very little negative feedback, I have found many players attempt to speedrun each level. Using the P5 editor, this is the game with the most original code I have ever written, the first game I truly built entirely from scratch. Its code is approaching 1000 lines, making it an incredibly large and complex system for me at this stage. The code for randomly generating levels, enemies, and buff triggers constitutes the majority and has consumed most of my development time. I referenced the village generation system from Minecraft, where each asset has an entrance and an exit, and each level's entrance is linked to an exit, forming a linear level structure. I tagged each floor and defined the spawn rules and behaviors for enemies and triggers.</p>
+            <p>Tags: <strong style="color:#82FF00;">game-design</strong>, <strong style="color:#82FF00;">complex-system</strong>, <strong style="color:#82FF00;">procedural-generation</strong>, <strong style="color:#82FF00;">random</strong></p>
+            <p style="margin-top:2rem;"><a href="works.html" style="color:#82FF00; text-decoration:none;">← Back to Works</a></p>
+          </div>
+        </article>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2>Connections</h2>
+        <div class="social">
+          <a href="https://edgar2384.itch.io/" target="_blank">Itch.io</a>
+          <a href="https://www.linkedin.com/in/edgar-l-b6bb12346" target="_blank">LinkedIn</a>
+          <a href="https://x.com/es75657" target="_blank">Twitter</a>
+          <a href="https://www.instagram.com/csp_35255" target="_blank">Instagram</a>
+          <a href="https://cara.app/cspr35255" target="_blank">Cara</a>
+          <a href="https://portfolio.newschool.edu/liue360/" target="_blank">Parsons</a>
+        </div>
+      </section>
+
+      <footer>
+        <p>- My Little Portfolio - DO NOT PLAGIARIZE</p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+  (function(){
+    const container = document.getElementById('p5-container');
+    const sketchPath = 'P5Works/A_P5_Rogue/sketch.js';
+    const indexPath = 'P5Works/A_P5_Rogue/index.html';
+    const localP5 = 'P5Works/A_P5_Rogue/p5.js';
+    const localP5Sound = 'P5Works/A_P5_Rogue/p5.sound.min.js';
+    const loadedScripts = new Set();
+    let failSafeTimer = null;
+    let canvasPoller = null;
+    let resizeObserver = null;
+    let resizeHandler = null;
+    let activeCanvas = null;
+    let frameEl = null;
+
+    function clearObservers(){
+      if (canvasPoller){
+        clearInterval(canvasPoller);
+        canvasPoller = null;
+      }
+      if (resizeObserver){
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      if (resizeHandler){
+        window.removeEventListener('resize', resizeHandler);
+        resizeHandler = null;
+      }
+    }
+
+    function cleanupInstances(){
+      clearObservers();
+      if (Array.isArray(window._p5Active) && window._p5Active.length){
+        window._p5Active.slice().forEach(inst => {
+          try {
+            inst.remove();
+          } catch(err){
+            console.warn('Failed to remove previous p5 instance', err);
+          }
+        });
+      }
+      activeCanvas = null;
+      container.querySelectorAll('canvas').forEach(node => node.remove());
+      container.querySelectorAll('.p5-frame').forEach(node => node.remove());
+      frameEl = null;
+      container.innerHTML = '';
+      container.style.width = '100%';
+      container.style.height = '';
+      container.style.display = 'flex';
+      container.style.alignItems = 'center';
+      container.style.justifyContent = 'center';
+      container.style.background = 'transparent';
+      container.style.border = '0';
+    }
+
+    function ensureScript(src){
+      if (loadedScripts.has(src)){
+        return Promise.resolve();
+      }
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = false;
+        script.onload = () => {
+          loadedScripts.add(src);
+          resolve();
+        };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    function applyResponsiveLayout(){
+      if (!activeCanvas || !document.body.contains(activeCanvas)){
+        return false;
+      }
+      const frame = frameEl || container.querySelector('.p5-frame');
+      if (!frame){
+        return false;
+      }
+      const rect = activeCanvas.getBoundingClientRect();
+      const intrinsicW = activeCanvas.width || rect.width || activeCanvas.clientWidth;
+      const intrinsicH = activeCanvas.height || rect.height || activeCanvas.clientHeight || intrinsicW || 1;
+      if (!intrinsicW || !intrinsicH){
+        return false;
+      }
+      const aspect = intrinsicW / intrinsicH;
+      const parentW = container.parentElement ? container.parentElement.clientWidth : window.innerWidth;
+      if (!parentW){
+        return false;
+      }
+      const scaleAttr = parseFloat(container.getAttribute('data-scale'));
+      const scaleFactor = Number.isFinite(scaleAttr) && scaleAttr > 0 ? Math.min(scaleAttr, 1) : 0.85;
+      const baseWidth = Math.min(intrinsicW, parentW);
+      const minWidth = Math.min(parentW, 240);
+      let targetWidth = baseWidth;
+      if (scaleFactor < 1){
+        targetWidth = Math.min(baseWidth, parentW * scaleFactor);
+      }
+      targetWidth = Math.max(targetWidth, minWidth);
+      const targetHeight = targetWidth / aspect;
+
+      container.style.width = '100%';
+      container.style.height = '';
+      container.style.maxWidth = '100%';
+      container.style.boxSizing = 'border-box';
+      container.style.display = 'flex';
+      container.style.alignItems = 'center';
+      container.style.justifyContent = 'center';
+      container.style.margin = '0 auto';
+      container.style.background = 'transparent';
+      container.style.padding = '0';
+
+      frame.style.width = targetWidth + 'px';
+      frame.style.height = targetHeight + 'px';
+      frame.style.maxWidth = '100%';
+      frame.style.boxSizing = 'border-box';
+      frame.style.display = 'flex';
+      frame.style.alignItems = 'center';
+      frame.style.justifyContent = 'center';
+      frame.style.margin = '0 auto';
+      frame.style.minWidth = '0';
+      frame.style.minHeight = targetHeight + 'px';
+
+      activeCanvas.style.width = '100%';
+      activeCanvas.style.height = '100%';
+      activeCanvas.style.maxWidth = '100%';
+      activeCanvas.style.maxHeight = '100%';
+      activeCanvas.style.display = 'block';
+      activeCanvas.style.border = '0';
+
+      if (Number.isFinite(failSafeTimer)){
+        clearTimeout(failSafeTimer);
+      }
+      failSafeTimer = null;
+
+      if (!resizeObserver){
+        resizeObserver = new ResizeObserver(() => requestAnimationFrame(applyResponsiveLayout));
+        resizeObserver.observe(activeCanvas);
+      }
+      if (!resizeHandler){
+        resizeHandler = () => requestAnimationFrame(applyResponsiveLayout);
+        window.addEventListener('resize', resizeHandler);
+      }
+      return true;
+    }
+
+    function watchForCanvas(){
+      if (canvasPoller){
+        clearInterval(canvasPoller);
+      }
+      canvasPoller = setInterval(() => {
+        const canvases = document.querySelectorAll('canvas');
+        const canvas = container.querySelector('canvas') || (canvases.length ? canvases[canvases.length - 1] : null);
+        if (!canvas){
+          return;
+        }
+        clearInterval(canvasPoller);
+        canvasPoller = null;
+        const frame = ensureFrame();
+        frame.innerHTML = '';
+        frame.appendChild(canvas);
+        activeCanvas = canvas;
+        if (!applyResponsiveLayout()){
+          requestAnimationFrame(applyResponsiveLayout);
+        }
+      }, 80);
+    }
+
+    function ensureFrame(){
+      if (frameEl && frameEl.parentNode === container){
+        return frameEl;
+      }
+      frameEl = document.createElement('div');
+      frameEl.className = 'p5-frame';
+      frameEl.style.border = '3px solid #82FF00';
+      frameEl.style.background = '#000';
+      frameEl.style.padding = '0';
+      frameEl.style.display = 'flex';
+      frameEl.style.alignItems = 'center';
+      frameEl.style.justifyContent = 'center';
+      frameEl.style.boxSizing = 'border-box';
+      frameEl.style.width = '100%';
+      frameEl.style.height = '100%';
+      frameEl.style.overflow = 'hidden';
+      container.innerHTML = '';
+      container.appendChild(frameEl);
+      return frameEl;
+    }
+
+    function injectSketch(codeText){
+      try {
+        const script = document.createElement('script');
+        script.type = 'text/javascript';
+        const processed = codeText.includes('createCanvas(')
+          ? codeText.replace(/createCanvas\(([^;]+)\);/, "createCanvas($1).parent(document.getElementById('p5-container'));")
+          : codeText;
+        script.text = processed;
+        document.body.appendChild(script);
+        watchForCanvas();
+      } catch(err){
+        console.error('Failed to inject sketch code', err);
+        fallbackToIframe();
+      }
+    }
+
+    function initSketch(codeText){
+      cleanupInstances();
+      container.innerHTML = '<span>Preparing sketch…</span>';
+      ensureScript(localP5)
+        .then(() => ensureScript(localP5Sound).catch(err => {
+          console.warn('p5.sound optional load failed', err);
+        }))
+        .then(() => {
+          injectSketch(codeText);
+        })
+        .catch(err => {
+          console.error('Local p5 load failed', err);
+          fallbackToIframe();
+        });
+    }
+
+    function fallbackToIframe(){
+      if (Number.isFinite(failSafeTimer)){
+        clearTimeout(failSafeTimer);
+      }
+      failSafeTimer = null;
+      cleanupInstances();
+      const frame = ensureFrame();
+      frame.innerHTML = '';
+      frame.style.width = '100%';
+      frame.style.maxWidth = '720px';
+      frame.style.height = '540px';
+      frame.style.margin = '0 auto';
+      const iframe = document.createElement('iframe');
+      iframe.src = indexPath;
+      iframe.title = 'P5 Rogue';
+      iframe.loading = 'lazy';
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.border = '0';
+      frame.appendChild(iframe);
+      const link = document.createElement('p');
+      link.style.textAlign = 'center';
+      link.style.marginTop = '0.5rem';
+      link.innerHTML = '<a href="'+indexPath+'" target="_blank" rel="noopener noreferrer" style="color:#82FF00;">Open experiment in new tab</a>';
+      container.appendChild(link);
+    }
+
+    fetch(sketchPath, { cache: 'no-store' })
+      .then(resp => {
+        if (!resp.ok) throw new Error('Sketch not found');
+        return resp.text();
+      })
+      .then(code => {
+        failSafeTimer = setTimeout(() => {
+          console.warn('Sketch did not create a canvas in time, falling back to iframe');
+          fallbackToIframe();
+        }, 6000);
+        initSketch(code);
+      })
+      .catch(()=>{
+        fallbackToIframe();
+      });
+  })();
+  </script>
+</body>
+</html>

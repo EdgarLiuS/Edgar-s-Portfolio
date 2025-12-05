@@ -1,0 +1,433 @@
+/* style copy for works.html */
+/* style.css */
+body {
+  margin: 0;
+  font-family: 'Anton', sans-serif;
+  background-color: #000;
+  color: #82FF00;
+  background-image: url('googiebuildingtexturedoutside1BW.jpg');
+  background-attachment: scroll;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
+  min-height: 100vh;
+}
+
+:root {
+  --below-overlay-blur: 6px; 
+  --hero-title-gap: 20px; 
+  --hero-stop-offset: 0; 
+  --card-thumb-height: 350px; 
+  --card-padding-base: 1rem; 
+}
+
+header {
+  display: flex;
+  font-family: 'Montserrat', sans-serif;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #2c2c2c;
+  border-bottom: 1px solid #82FF00;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav a {
+  font-family: 'Montserrat', sans-serif;
+  margin-left: 1rem;
+  color: #82FF00;
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+
+nav a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-color: #82FF00;
+  z-index: -1;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+nav a:hover::before {
+  transform: scaleY(1);
+}
+
+
+.hero {
+  position: relative;
+  height: 36vh; /* reduced for works page title area */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.25rem;
+  padding-bottom: 2rem;
+  overflow: hidden;
+}
+
+
+
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  /*backdrop-filter: blur(2px);*/
+  z-index: 0;                   
+}
+
+.hero h1, .hero p {
+  position: relative;
+  z-index: 1;                   
+}
+
+.hero h1 { 
+  font-family: 'Anton', sans-serif; 
+  font-size: 10rem; 
+  color: #82FF00; 
+  margin: 0;
+}
+
+.hero p {
+  font-size: 5rem;
+  color: #82FF00;
+  margin-top: -2rem;
+}
+
+.hero h1,
+.fixed-title h1 {
+  transform: translateY(-50px);
+}
+
+.hero p,
+.fixed-title p {
+  transform: translateY(-50px);
+}
+
+.projects {
+  padding: 2rem;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 2rem;   /* reduced bottom spacing for works page */
+  /* shrink top padding for the works page so hero and projects are closer */
+  padding-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
+/* Ensure .projects children render above the overlay */
+.projects > * {
+  position: relative;
+  z-index: 1;
+}
+
+.projects h2,
+.contact h2,
+footer p {
+  margin: 0;
+}
+
+
+.hero-placeholder {
+  height: 100vh; 
+  pointer-events: none;
+}
+
+
+.hero {
+  transition: top 0.05s linear;
+}
+
+
+.fixed-title {
+  z-index: 100;
+  padding: 2rem;
+  pointer-events: none !important; /* never let the container intercept pointer events */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fixed-title h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: 10rem;
+  color: #82FF00;
+  margin: 0;
+  margin-top: auto;
+  pointer-events: auto !important; /* allow clicking the text itself */
+}
+
+.fixed-title p {
+  font-size: 5rem;
+  color: #82FF00;
+  margin: 0;
+  margin-top: -2rem;
+  pointer-events: auto !important; /* allow clicking the subtitle if needed */
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* three columns: 3 cards per row */
+  gap: 1rem;
+}
+
+/* Responsive: 2 columns on medium screens, 1 column on small screens */
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background-color: #111;
+  border: 3px solid #82FF00;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s;
+  position: relative;
+  cursor: pointer;
+  color: #82FF00; /* ensure card text (and a.card) use site green instead of default link blue */
+  text-decoration: none; /* remove link underline for linked cards */
+  display: block; /* anchors with .card should behave like block cards */
+}
+
+
+.card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  background-color: #82FF00;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  transform: scaleY(1);
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 350px; 
+  object-fit: cover; 
+  border-radius: 0; 
+  filter: grayscale(100%);
+  transition: filter 300ms ease, transform 300ms ease;
+  will-change: filter, transform;
+  position: relative;
+  z-index: 0;
+}
+
+
+.card:hover img,
+.card:focus img,
+.card:focus-within img {
+  filter: none;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .card img {
+    transition: none;
+  }
+}
+
+/* Optional tint: add class `tint` to a specific card (or `tint-green` to the <body>) to apply a green multiply overlay
+   Example (per-card): <a class="card tint" href="...">...</a>
+   Example (global): <body class="tint-green"> ... </body>
+*/
+.card.tint::after,
+body.tint-green .card::after {
+  content: "";
+  position: absolute;
+  /* position the overlay to cover the thumbnail area inside the card padding */
+  left: var(--card-padding-base);
+  top: var(--card-padding-base);
+  width: calc(100% - (2 * var(--card-padding-base)));
+  height: var(--card-thumb-height);
+  background: #82FF00;
+  mix-blend-mode: multiply;
+  opacity: 0; /* hidden by default */
+  pointer-events: none;
+  z-index: 1; /* sits above image (which will be z-index:0) but below text */
+  transition: opacity 200ms ease;
+}
+
+/* Show tint only on hover or keyboard focus */
+.card.tint:hover::after,
+.card.tint:focus-within::after,
+body.tint-green .card:hover::after,
+body.tint-green .card:focus-within::after {
+  opacity: 0.85;
+}
+
+.card h3, .card p {
+  position: relative;
+  z-index: 3;
+}
+
+/* Ensure card content sits above its pseudo-element */
+.card {
+  z-index: 7; /* ensure cards sit above backgrounds and overlays */
+}
+
+/* Ensure cards receive pointer events even if ancestors have pointer-events rules */
+.card, .card * {
+  pointer-events: auto !important;
+}
+
+
+.card:hover,
+.card:hover * {
+  color: #000 !important;
+}
+
+
+nav a:hover,
+.social a:hover {
+  color: #000 !important;
+}
+
+/* Make sure cards are above the section background */
+.projects .card {
+  z-index: 7;
+}
+
+.contact {
+  padding: 2rem;              
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;         
+}
+
+.contact h2 {
+  margin-bottom: 1rem;
+}
+
+.social {
+  display: flex;
+  justify-content: center;    
+  gap: 2rem;                  
+}
+
+.social a {
+  color: #82FF00;
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+  display: inline-block;
+  z-index: 10;
+}
+
+
+.social a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-color: #82FF00;
+  z-index: -1;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+.social a:hover::before {
+  transform: scaleY(1);
+}
+
+/* hover colors now controlled by shared rule with nav */
+
+/* below-wrap: container for projects/contact/footer with a continuous overlay under its content */
+.below-wrap {
+  position: relative;
+}
+
+.below-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--below-overlay-top, 0px) - 20px); /* start 20px above My Works heading top */
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(var(--below-overlay-blur));
+  backdrop-filter: blur(var(--below-overlay-blur));
+  will-change: backdrop-filter;
+  pointer-events: none;
+  z-index: 0; /* sits beneath .below-wrap children */
+}
+
+/* Ensure content inside .below-wrap sits above the overlay */
+
+.below-wrap > * {
+  position: relative;
+  z-index: 1;
+  padding-left: 200px;
+  padding-right: 200px;
+  box-sizing: border-box;
+}
+
+/* Responsive: reduce gutters on narrower screens */
+@media (max-width: 1200px) {
+  .below-wrap > * {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Override for single-project media so border tightly wraps the stage */
+#p5-container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  /* allow JS to set an explicit width and center via margin:auto */
+  display: block !important;
+  margin: 0 auto !important;
+  box-sizing: content-box !important;
+  max-width: none !important;
+  overflow: hidden; /* crop any overflow so border stays square */
+}
+
+#p5-stage {
+  /* ensure stage does not expand to parent's padding width */
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+
+/* Only center the media area inside a single project — keep text left-aligned */
+.project-single > .project-media {
+  /* center only the media area (stage) using flex so text remains left-aligned */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

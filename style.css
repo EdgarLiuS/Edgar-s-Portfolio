@@ -1,0 +1,447 @@
+/* style.css */
+body {
+  margin: 0;
+  font-family: 'Anton', sans-serif;
+  background-color: #000;
+  color: #82FF00;
+  background-image: url('blackholeMirrored.jpg');
+  background-attachment: scroll;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
+  min-height: 100vh;
+}
+
+:root {
+  --below-overlay-blur: 6px; 
+  --hero-title-gap: 20px; 
+  --hero-stop-offset: 0; 
+}
+
+header {
+  display: flex;
+  font-family: 'Montserrat', sans-serif;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #2c2c2c;
+  border-bottom: 1px solid #82FF00;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav a {
+  font-family: 'Montserrat', sans-serif;
+  margin-left: 1rem;
+  color: #82FF00;
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+
+nav a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-color: #82FF00;
+  z-index: -1;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+nav a:hover::before {
+  transform: scaleY(1);
+}
+
+nav a:hover {
+  color: #000;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  padding: 2rem;
+  padding-bottom: 5rem;
+  overflow: hidden; 
+}
+
+
+
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  /*backdrop-filter: blur(2px);*/
+  z-index: 0;                   
+}
+
+.hero h1, .hero p {
+  position: relative;
+  z-index: 1;                   
+}
+
+.hero h1 { 
+  font-family: 'Anton', sans-serif; 
+  font-size: 10rem; 
+  color: #82FF00; 
+  margin: 0;
+}
+
+.hero p {
+  font-size: 5rem;
+  color: #82FF00;
+  margin-top: -2rem;
+}
+
+
+.hero h1,
+.fixed-title h1 {
+  transform: translateY(-50px);
+}
+
+.hero p,
+.fixed-title p {
+  transform: translateY(-50px);
+}
+
+.projects {
+  padding: 2rem;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 5rem;   
+  padding-top: 220px; 
+  scroll-margin-top: 200px; 
+  position: relative;
+  z-index: 1;
+}
+
+
+.projects h2,
+.contact h2,
+footer p {
+  margin: 0;
+}
+
+.work-showcase {
+  position: relative;
+  height: 400px;
+  background-color: #82FF00;
+  margin: 0;
+  margin-bottom: 5rem;
+  overflow: hidden;
+  border-top: 3px solid #000;
+  border-bottom: 3px solid #000;
+}
+
+.showcase-track {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0 6rem;
+  scrollbar-width: none;
+}
+
+.showcase-track::-webkit-scrollbar {
+  display: none;
+}
+
+.showcase-item {
+  flex: 0 0 auto;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.showcase-image {
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  display: block;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  filter: grayscale(100%);
+  transition: transform 0.3s ease, filter 0.3s ease;
+  transform-origin: center;
+}
+
+.showcase-item:hover .showcase-image {
+  filter: grayscale(0%);
+  transform: scale(1.08);
+}
+
+.showcase-item--multiply::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #82FF00;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: scale(1);
+  transform-origin: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.showcase-item--multiply:hover::after {
+  opacity: 0.65;
+  transform: scale(1.08);
+}
+
+.showcase-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 200px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 2.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  z-index: 2;
+}
+
+.showcase-nav:hover {
+  transform: translateY(-50%) scale(1.18);
+}
+
+.showcase-nav-icon {
+  display: inline-block;
+  transform: scale(1, 3);
+  transition: transform 0.2s ease;
+}
+
+.showcase-nav:hover .showcase-nav-icon {
+  transform: scale(1.18, 3.54);
+}
+
+.showcase-nav:disabled {
+  opacity: 1;
+  cursor: default;
+  transform: translateY(-50%);
+  color: #fff;
+}
+
+.showcase-nav--prev {
+  left: 1.5rem;
+}
+
+.showcase-nav--next {
+  right: 1.5rem;
+}
+
+
+.hero-placeholder {
+  height: 100vh; 
+}
+
+
+.hero-placeholder {
+  pointer-events: none;
+}
+
+
+.hero {
+  transition: top 0.05s linear;
+}
+
+
+.fixed-title {
+  z-index: 100;
+  padding: 2rem;
+  pointer-events: none !important; /* never let the container intercept pointer events */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fixed-title h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: 10rem;
+  color: #82FF00;
+  margin: 0;
+  margin-top: auto;
+  pointer-events: auto !important; /* allow clicking the text itself */
+}
+
+.fixed-title p {
+  font-size: 5rem;
+  color: #82FF00;
+  margin: 0;
+  margin-top: -2rem;
+  pointer-events: auto !important; /* allow clicking the subtitle if needed */
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 20px;
+}
+
+.card {
+  background-color: #111;
+  border: 3px solid #82FF00;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s;
+  position: relative;
+  cursor: pointer;
+  color: #82FF00; /* ensure card text (and a.card) use site green instead of default link blue */
+  text-decoration: none; /* remove link underline for linked cards */
+  display: block; /* anchors with .card should behave like block cards */
+}
+
+/* Home My Works buttons: center text and add vertical room without affecting other card layouts */
+.projects > .grid > .card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+}
+
+/* slide effect */
+.card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  background-color: #82FF00;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  transform: scaleY(1);
+}
+
+.card:hover {
+  transform: scale(1.05);
+  color: #000;
+}
+
+/* Ensure card content sits above its pseudo-element */
+.card {
+  z-index: 7; 
+}
+
+/* Ensure cards receive pointer events even if ancestors have pointer-events rules */
+.card, .card * {
+  pointer-events: auto !important;
+}
+
+/* turn text color to black FORCE*/
+.card:hover,
+.card:hover * {
+  color: #000 !important;
+}
+
+nav a:hover,
+.social a:hover {
+  color: #000 !important;
+}
+
+/* Make sure cards are above the section background */
+.projects .card {
+  z-index: 7;
+}
+
+.contact {
+  padding: 2rem;              
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;         
+}
+
+.contact h2 {
+  margin-bottom: 1rem;
+}
+
+.social {
+  display: flex;
+  justify-content: center;   
+  gap: 2rem;                  
+}
+
+.social a {
+  color: #82FF00;
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+  display: inline-block;
+  z-index: 10;
+}
+
+/* ease transform for social*/
+.social a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-color: #82FF00;
+  z-index: -1;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+.social a:hover::before {
+  transform: scaleY(1);
+}
+
+.social a:hover {
+  color: #000;
+}
+
+/* below-wrap: container for projects/contact/footer with a continuous overlay under its content */
+.below-wrap {
+  position: relative;
+}
+
+.below-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--below-overlay-top, 0px) - 20px); /* start 20px above My Works heading top */
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(var(--below-overlay-blur));
+  backdrop-filter: blur(var(--below-overlay-blur));
+  will-change: backdrop-filter;
+  pointer-events: none;
+  z-index: 0; /* sits beneath .below-wrap children */
+}
+
+/* Ensure content inside .below-wrap sits above the overlay */
+.below-wrap > * {
+  position: relative;
+  z-index: 1;
+}
